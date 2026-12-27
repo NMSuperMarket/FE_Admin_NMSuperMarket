@@ -1,31 +1,86 @@
 /* ===================================================
-   NMSuperMarket - Frontend
-   TailwindCSS v4 Setup
+   NMSuperMarket - Admin Frontend
+   TailwindCSS v4 + Tactile Spring Motion System
    =================================================== */
 @import "tailwindcss";
 
-/* Custom Theme Tokens */
 @theme {
-  /* Brand Colors */
-  --color-primary: #16a34a;       /* Green-600 */
-  --color-primary-light: #22c55e; /* Green-500 */
-  --color-secondary: #ea580c;     /* Orange-600 */
-  --color-accent: #f59e0b;        /* Amber-500 */
+  --color-primary: #119c72;
+  --color-primary-light: #16b988;
+  --color-secondary: #ea580c;
+  --color-accent: #f59e0b;
 
-  /* Neutral (Light Theme for SuperMarket) */
-  --color-bg: #f8fafc;            /* Slate-50 */
-  --color-surface: #ffffff;       /* White */
-  --color-border: #e2e8f0;        /* Slate-200 */
-  --color-text: #0f172a;          /* Slate-900 */
-  --color-text-muted: #64748b;    /* Slate-500 */
+  --color-bg: #f4f2ee;
+  --color-surface: #ffffff;
+  --color-border: rgba(22, 21, 27, 0.09);
+  --color-text: #16151b;
+  --color-text-muted: #666270;
 
-  /* Typography */
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Border Radius */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
   --radius-xl: 1.5rem;
+}
+
+:root {
+  --ux-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ux-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+body {
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #f4f2ee;
+  color: #16151b;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+@keyframes adminFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.admin-in {
+  animation: adminFadeUp 0.55s var(--ux-spring) both;
+}
+
+.admin-card {
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(22, 21, 27, 0.08), 0 10px 24px -18px rgba(22, 21, 27, 0.24);
+  transition: transform 0.45s var(--ux-spring), box-shadow 0.35s var(--ux-ease);
+}
+.admin-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 1px rgba(22, 21, 27, 0.14), 0 20px 36px -20px rgba(22, 21, 27, 0.26);
+}
+
+.admin-press {
+  transition: transform 0.38s var(--ux-spring), background-color 0.2s, color 0.2s;
+}
+.admin-press:active {
+  transform: scale(0.96);
+  transition-duration: 0.1s;
+}
+
+table tbody tr {
+  transition: background-color 0.2s var(--ux-ease), transform 0.35s var(--ux-spring);
+}
+table tbody tr:hover {
+  background-color: #f8f7f4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
 }

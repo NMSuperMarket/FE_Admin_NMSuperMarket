@@ -10,61 +10,65 @@ export default function AdminTopbar() {
   const handleLogout = async () => {
     try {
       await client.post('/logout');
-    } catch (e) {
-      console.error(e);
+    } catch {
+      // ignore
     }
     logout();
     window.location.href = '/login';
   };
+
   return (
-    <header className="h-16 bg-white border-b border-border flex items-center justify-between px-6 shadow-sm z-10">
+    <header className="h-16 bg-white/90 backdrop-blur-md border-b border-black/[0.07] flex items-center justify-between px-6 z-10">
       <div className="flex items-center gap-4">
-        <button className="md:hidden text-text-muted hover:text-primary">
-          <Menu size={24} />
+        <button className="md:hidden text-[#666270] hover:text-[#119c72]">
+          <Menu size={22} />
         </button>
         <div className="relative hidden sm:block">
-          <input 
-            type="text" 
-            placeholder="Tìm kiếm..." 
-            className="pl-10 pr-4 py-2 border border-border rounded-full bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white w-64 transition-all text-sm"
+          <input
+            type="text"
+            placeholder="Tìm đơn hàng, sản phẩm..."
+            className="pl-9 pr-14 py-2 border border-black/[0.1] rounded-xl bg-[#f5f3ef] focus:outline-none focus:ring-2 focus:ring-[#119c72]/30 focus:bg-white w-72 transition-all text-sm"
           />
-          <Search className="absolute left-3 top-2.5 text-gray-400" size={18} />
+          <Search className="absolute left-3 top-2.5 text-[#8e8a97]" size={16} />
+          <kbd className="absolute right-2.5 top-2 px-1.5 py-0.5 rounded bg-white border border-black/[0.1] text-[10px] font-bold text-[#8e8a97]">
+            Ctrl K
+          </kbd>
         </div>
       </div>
-      
-      <div className="flex items-center gap-6">
-        <button className="relative text-text-muted hover:text-primary transition-colors">
-          <Bell size={22} />
-          <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full border-2 border-white">
+
+      <div className="flex items-center gap-5">
+        <button className="admin-press relative text-[#666270] hover:text-[#16151b] p-2 rounded-xl hover:bg-[#f5f3ef]">
+          <Bell size={19} />
+          <span className="absolute top-1.5 right-1.5 bg-[#d93a55] text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full">
             3
           </span>
         </button>
-        
-        <div className="relative border-l border-border pl-6">
-          <div 
-            className="flex items-center gap-3 cursor-pointer group"
+
+        <div className="relative border-l border-black/[0.08] pl-5">
+          <div
+            className="admin-press flex items-center gap-2.5 cursor-pointer group"
             onClick={() => setShowDropdown(!showDropdown)}
           >
             {user?.avatar ? (
-              <img src={user.avatar} alt="Avatar" className="w-9 h-9 rounded-full shadow-sm group-hover:scale-105 transition-transform object-cover" />
+              <img src={user.avatar} alt="Avatar" className="w-8 h-8 rounded-full object-cover" />
             ) : (
-              <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-white font-bold shadow-sm group-hover:scale-105 transition-transform">
+              <div className="w-8 h-8 rounded-full bg-[#119c72] flex items-center justify-center text-white font-bold text-sm">
                 {user?.name?.charAt(0) || 'A'}
               </div>
             )}
-            <div className="hidden md:block text-sm">
-              <p className="font-semibold text-text">{user?.name || 'Admin'}</p>
-              <p className="text-text-muted text-xs">Quản trị viên</p>
+            <div className="hidden md:block text-sm leading-tight">
+              <p className="font-bold text-[#16151b]">{user?.name || 'Admin'}</p>
+              <p className="text-[#8e8a97] text-[11px]">Quản trị viên</p>
             </div>
           </div>
 
           {showDropdown && (
-            <div className="absolute right-0 mt-3 w-48 bg-white rounded-lg shadow-lg border border-gray-100 py-2 z-50">
-              <button 
+            <div className="admin-in absolute right-0 mt-3 w-44 bg-white rounded-2xl shadow-xl border border-black/[0.08] py-1.5 z-50">
+              <button
                 onClick={handleLogout}
-                className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-50 flex items-center gap-2"
+                className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2 font-semibold"
               >
-                <LogOut size={16} />
+                <LogOut size={15} />
                 Đăng xuất
               </button>
             </div>
